@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perkenalan Farzad Sahnadi Pasaribu</title>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- AOS CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+      color: white;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      transition: background 0.5s, color 0.5s;
+    }
+    body.light {
+      background: #f9f9f9;
+      color: #222;
+    }
+    header {
+      text-align: center;
+      padding: 50px 20px;
+      animation: fadeIn 2s ease-in;
+    }
+    header h1 {
+      font-size: 3rem;
+      margin: 0;
+      color: #ffd700;
+      animation: bounce 2s infinite alternate;
+    }
+    header p {
+      font-size: 1.2rem;
+      margin-top: 10px;
+      opacity: 0.8;
+    }
+    .profile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      gap: 30px;
+    }
+    .profile img {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #00d2ff;
+      box-shadow: 0 0 25px rgba(0,210,255,0.6);
+      animation: bounceIn 2s;
+      transition: all 0.4s ease;
+    }
+    .profile img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 35px #00d2ff, 0 0 50px #00d2ff;
+    }
+    /* Glass Card */
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 25px;
+      border-radius: 15px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+      width: 90%;
+      max-width: 700px;
+      animation: fadeInUp 1.5s ease;
+    }
+    .card h2 {
+      color: #00e5ff;
+      margin-bottom: 15px;
+      animation: bounce 2s infinite alternate;
+    }
+    /* Biodata list */
+    .biodata ul {
+      list-style: none;
+      padding: 0;
+    }
+    .biodata li {
+      margin: 10px 0;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+      padding: 5px;
+      border-radius: 8px;
+    }
+    .biodata li:hover {
+      transform: translateX(10px);
+      color: #ffd700;
+      background: rgba(255,255,255,0.1);
+    }
+    /* Buttons */
+    .buttons {
+      margin-top: 25px;
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      background: #00d2ff;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #000;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0,210,255,0.4);
+    }
+    .btn i {
+      font-size: 1.2rem;
+    }
+    .btn:hover {
+      background: #fff;
+      color: #000;
+      transform: scale(1.08);
+      box-shadow: 0 0 20px #00d2ff, 0 0 40px #00d2ff;
+    }
+    /* Skills */
+    .skills {
+      width: 90%;
+      max-width: 700px;
+    }
+    .skill {
+      margin: 15px 0;
+    }
+    .skill p {
+      margin: 0 0 5px;
+    }
+    .skill-bar {
+      height: 12px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .skill-fill {
+      height: 100%;
+      width: 0;
+      border-radius: 8px;
+      transition: width 2s;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: rgba(0,0,0,0.3);
+      margin-top: 50px;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+    }
+    /* Animations */
+    @keyframes fadeIn {from {opacity: 0; transform: translateY(-20px);} to {opacity: 1; transform: translateY(0);}}
+    @keyframes fadeInUp {from {opacity: 0; transform: translateY(30px);} to {opacity: 1; transform: translateY(0);}}
+    @keyframes bounceIn {
+      0% {transform: scale(0.3); opacity: 0;}
+      50% {transform: scale(1.05); opacity: 1;}
+      70% {transform: scale(0.9);}
+      100% {transform: scale(1);}
+    }
+    @keyframes bounce {from { transform: translateY(0);} to { transform: translateY(-10px);} }
+    /* Toggle & Scroll Top */
+    .toggle-btn, .top-btn {
+      position: fixed;
+      right: 20px;
+      padding: 10px 14px;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      background: #00d2ff;
+      color: #000;
+      font-size: 1.2rem;
+      transition: all 0.3s;
+    }
+    .toggle-btn { top: 20px; }
+    .top-btn { bottom: 20px; display: none; }
+    .toggle-btn:hover, .top-btn:hover {transform: scale(1.1);}
+  </style>
+</head>
+<body>
+  <!-- Toggle Dark/Light -->
+  <button class="toggle-btn"><i class="fas fa-moon"></i></button>
+
+  <header>
+    <h1>Halo, Saya Farzad!</h1>
+    <p>Mahasiswa Ilmu Komputer | Calon Full Stack Developer</p>
+  </header>
+
+  <section class="profile">
+    <img src="ajad.jpeg" alt="Foto Farzad" class="profile-img" data-aos="zoom-in">
+
+    <!-- Biodata -->
+    <div class="card biodata" data-aos="fade-right">
+      <h2>Biodata</h2>
+      <ul>
+        <li><b>Nama:</b> Farzad Sahnadi Pasaribu</li>
+        <li><b>Umur:</b> 17 tahun</li>
+        <li><b>TTL:</b> Rantau Prapat, 26 Desember 2007</li>
+        <li><b>NIM:</b> 4242550009</li>
+        <li><b>Prodi:</b> Ilmu Komputer</li>
+        <li><b>Hobi:</b> Menonton film</li>
+        <li><b>Cita-cita:</b> Full Stack Developer</li>
+        <li><b>Minat:</b> Pemrograman</li>
+      </ul>
+    </div>
+
+    <!-- Tentang Saya -->
+    <div class="card bio" data-aos="fade-left">
+      <h2>Tentang Saya</h2>
+      <p>
+        Nama saya <b>Farzad Sahnadi Pasaribu</b>, lahir di Rantau Prapat pada 26 Desember 2007. 
+        Saat ini saya berusia 17 tahun dan sedang menempuh studi di Program Studi <b>Ilmu Komputer</b>. 
+        Saya memiliki hobi menonton film, serta minat yang besar dalam dunia <b>pemrograman</b>.
+      </p>
+      <p>
+        Pendidikan saya dimulai dari <b>SD Negeri Percobaan Medan</b>, di mana saya berkesempatan mengikuti pertukaran pelajar ke 
+        <b>Pematang Tok Mahat, Penang</b>. Pengalaman tersebut membuat saya lebih terbuka dengan perbedaan budaya 
+        dan menambah motivasi saya untuk terus berkembang.
+      </p>
+      <p>
+        Saya melanjutkan pendidikan di <b>SMP Negeri 7 Medan</b>, kemudian di <b>SMK Negeri 14 Medan</b> dengan jurusan 
+        Rekayasa Perangkat Lunak. Dari situlah ketertarikan saya terhadap dunia programming semakin kuat. 
+        Saya bercita-cita menjadi seorang <b>Full Stack Developer</b> yang dapat bersaing secara global.
+      </p>
+      <p>
+        Saat ini saya sudah menjadi <b>mahasiswa Universitas Negeri Medan (UNIMED)</b>, 
+        di <b>Fakultas Matematika dan Ilmu Pengetahuan Alam</b>, jurusan <b>Matematika</b> dan program studi <b>Ilmu Komputer</b>.
+      </p>
+    </div>
+
+    <!-- Tombol dengan ikon -->
+    <div class="buttons" data-aos="zoom-in">
+      <a class="btn" href="https://github.com/FarzadSahnadiPasaribu" target="_blank"><i class="fab fa-github"></i> Github</a>
+      <a class="btn" href="https://www.instagram.com/farzadsahnadi" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
+      <a class="btn" href="mailto:farzadsahnadi@gmail.com"><i class="fas fa-envelope"></i> Email Saya</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Farzad Sahnadi Pasaribu</p>
+  </footer>
+
+  <!-- Scroll to top -->
+  <button class="top-btn"><i class="fas fa-arrow-up"></i></button>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000 });
+    // Skill bar animation
+    window.addEventListener("scroll", () => {
+      document.querySelectorAll(".skill-fill").forEach(bar => {
+        const rect = bar.getBoundingClientRect();
+        if (rect.top < window.innerHeight) {
+          bar.style.width = bar.dataset.level;
+        }
+      });
+    });
+    // Dark/Light toggle
+    const toggleBtn = document.querySelector(".toggle-btn");
+    const body = document.body;
+    toggleBtn.addEventListener("click", () => {
+      body.classList.toggle("light");
+      body.classList.toggle("dark");
+      toggleBtn.innerHTML = body.classList.contains("light") ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+    });
+    // Scroll top
+    const topBtn = document.querySelector(".top-btn");
+    window.addEventListener("scroll", () => {
+      topBtn.style.display = window.scrollY > 300 ? "block" : "none";
+    });
+    topBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>

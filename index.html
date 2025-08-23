@@ -183,6 +183,40 @@
     .toggle-btn { top: 20px; }
     .top-btn { bottom: 20px; display: none; }
     .toggle-btn:hover, .top-btn:hover {transform: scale(1.1);}
+
+    /* ===================== RESPONSIVE ADD-ON ===================== */
+    /* Tablet landscape & down */
+    @media (max-width: 1024px) {
+      header h1 { font-size: 2.4rem; }
+      header p { font-size: 1rem; }
+      .card { padding: 20px; }
+    }
+
+    /* Tablet portrait & large phones */
+    @media (max-width: 768px) {
+      .profile img { width: 140px; height: 140px; }
+      .card h2 { font-size: 1.4rem; }
+      .biodata li { font-size: 1rem; }
+      .btn { padding: 10px 16px; font-size: 0.95rem; }
+      .card { width: 95%; }
+    }
+
+    /* Small phones */
+    @media (max-width: 480px) {
+      header h1 { font-size: 1.8rem; }
+      header p { font-size: 0.9rem; }
+      .profile img { width: 120px; height: 120px; }
+      .card { width: 100%; padding: 15px; }
+      .buttons { flex-direction: column; gap: 10px; }
+      .btn { width: 100%; justify-content: center; }
+      .toggle-btn, .top-btn { right: 12px; padding: 8px 10px; font-size: 1rem; }
+    }
+    /* Very small devices */
+    @media (max-width: 360px) {
+      header { padding: 40px 14px; }
+      .card { padding: 12px; }
+    }
+    /* =================== END RESPONSIVE ADD-ON =================== */
   </style>
 </head>
 <body>

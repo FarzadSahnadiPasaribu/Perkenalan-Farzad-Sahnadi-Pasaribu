@@ -9,6 +9,13 @@
   <!-- AOS CSS -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
   <style>
+    /* --- Reset kecil & aksesibilitas --- */
+    *, *::before, *::after { box-sizing: border-box; }
+    :focus-visible { outline: 3px solid #00d2ff; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+
     body {
       margin: 0;
       font-family: 'Segoe UI', sans-serif;
@@ -22,28 +29,35 @@
       background: #f9f9f9;
       color: #222;
     }
+
     header {
       text-align: center;
       padding: 50px 20px;
       animation: fadeIn 2s ease-in;
+      max-width: 1100px;
+      margin: 0 auto;
     }
     header h1 {
       font-size: 3rem;
       margin: 0;
       color: #ffd700;
       animation: bounce 2s infinite alternate;
+      text-wrap: balance;
     }
     header p {
       font-size: 1.2rem;
       margin-top: 10px;
       opacity: 0.8;
     }
+
     .profile {
       display: flex;
       flex-direction: column;
       align-items: center;
       padding: 40px 20px;
       gap: 30px;
+      max-width: 1100px;
+      margin: 0 auto;
     }
     .profile img {
       width: 180px;
@@ -53,12 +67,14 @@
       border: 4px solid #00d2ff;
       box-shadow: 0 0 25px rgba(0,210,255,0.6);
       animation: bounceIn 2s;
-      transition: all 0.4s ease;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      aspect-ratio: 1 / 1; /* jaga lingkaran di semua device */
     }
     .profile img:hover {
       transform: scale(1.05);
       box-shadow: 0 0 35px #00d2ff, 0 0 50px #00d2ff;
     }
+
     /* Glass Card */
     .card {
       background: rgba(255, 255, 255, 0.08);
@@ -74,16 +90,19 @@
       color: #00e5ff;
       margin-bottom: 15px;
       animation: bounce 2s infinite alternate;
+      text-wrap: balance;
     }
+
     /* Biodata list */
     .biodata ul {
       list-style: none;
       padding: 0;
+      margin: 0;
     }
     .biodata li {
       margin: 10px 0;
       font-size: 1.1rem;
-      transition: all 0.3s ease;
+      transition: transform 0.3s ease, color 0.3s ease, background 0.3s ease;
       padding: 5px;
       border-radius: 8px;
     }
@@ -92,6 +111,7 @@
       color: #ffd700;
       background: rgba(255,255,255,0.1);
     }
+
     /* Buttons */
     .buttons {
       margin-top: 25px;
@@ -99,6 +119,7 @@
       gap: 15px;
       flex-wrap: wrap;
       justify-content: center;
+      width: 100%;
     }
     .btn {
       display: flex;
@@ -113,29 +134,22 @@
       color: #000;
       cursor: pointer;
       text-decoration: none;
-      transition: all 0.3s ease;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, color 0.3s ease;
       box-shadow: 0 4px 12px rgba(0,210,255,0.4);
+      min-height: 44px; /* tap target nyaman di mobile */
     }
-    .btn i {
-      font-size: 1.2rem;
-    }
+    .btn i { font-size: 1.2rem; }
     .btn:hover {
       background: #fff;
       color: #000;
-      transform: scale(1.08);
+      transform: translateY(-2px) scale(1.04);
       box-shadow: 0 0 20px #00d2ff, 0 0 40px #00d2ff;
     }
-    /* Skills */
-    .skills {
-      width: 90%;
-      max-width: 700px;
-    }
-    .skill {
-      margin: 15px 0;
-    }
-    .skill p {
-      margin: 0 0 5px;
-    }
+
+    /* Skills (tetap, bila nanti dipakai) */
+    .skills { width: 90%; max-width: 700px; }
+    .skill { margin: 15px 0; }
+    .skill p { margin: 0 0 5px; }
     .skill-bar {
       height: 12px;
       background: rgba(255,255,255,0.2);
@@ -148,6 +162,7 @@
       border-radius: 8px;
       transition: width 2s;
     }
+
     footer {
       text-align: center;
       padding: 20px;
@@ -156,20 +171,17 @@
       font-size: 0.9rem;
       letter-spacing: 1px;
     }
+
     /* Animations */
-    @keyframes fadeIn {from {opacity: 0; transform: translateY(-20px);} to {opacity: 1; transform: translateY(0);}}
-    @keyframes fadeInUp {from {opacity: 0; transform: translateY(30px);} to {opacity: 1; transform: translateY(0);}}
-    @keyframes bounceIn {
-      0% {transform: scale(0.3); opacity: 0;}
-      50% {transform: scale(1.05); opacity: 1;}
-      70% {transform: scale(0.9);}
-      100% {transform: scale(1);}
-    }
-    @keyframes bounce {from { transform: translateY(0);} to { transform: translateY(-10px);} }
+    @keyframes fadeIn { from {opacity: 0; transform: translateY(-20px);} to {opacity: 1; transform: translateY(0);} }
+    @keyframes fadeInUp { from {opacity: 0; transform: translateY(30px);} to {opacity: 1; transform: translateY(0);} }
+    @keyframes bounceIn { 0% {transform: scale(0.3); opacity: 0;} 50% {transform: scale(1.05); opacity: 1;} 70% {transform: scale(0.9);} 100% {transform: scale(1);} }
+    @keyframes bounce { from { transform: translateY(0);} to { transform: translateY(-10px);} }
+
     /* Toggle & Scroll Top */
     .toggle-btn, .top-btn {
       position: fixed;
-      right: 20px;
+      right: calc(20px + env(safe-area-inset-right));
       padding: 10px 14px;
       border: none;
       border-radius: 50%;
@@ -178,13 +190,21 @@
       background: #00d2ff;
       color: #000;
       font-size: 1.2rem;
-      transition: all 0.3s;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      z-index: 1000;
+      -webkit-tap-highlight-color: transparent;
     }
-    .toggle-btn { top: 20px; }
-    .top-btn { bottom: 20px; display: none; }
-    .toggle-btn:hover, .top-btn:hover {transform: scale(1.1);}
+    .toggle-btn { top: calc(20px + env(safe-area-inset-top)); }
+    .top-btn { bottom: calc(20px + env(safe-area-inset-bottom)); display: none; }
+    .toggle-btn:hover, .top-btn:hover { transform: scale(1.1); }
 
-    /* ===================== RESPONSIVE ADD-ON ===================== */
+    /* ===================== RESPONSIVE ADD-ON (disempurnakan) ===================== */
+    /* Desktop besar */
+    @media (min-width: 1280px) {
+      header h1 { font-size: 3.2rem; }
+      .card { max-width: 760px; }
+    }
+
     /* Tablet landscape & down */
     @media (max-width: 1024px) {
       header h1 { font-size: 2.4rem; }
@@ -203,18 +223,28 @@
 
     /* Small phones */
     @media (max-width: 480px) {
+      header { padding: 40px 16px; }
       header h1 { font-size: 1.8rem; }
       header p { font-size: 0.9rem; }
+      .profile { padding: 32px 16px; gap: 22px; }
       .profile img { width: 120px; height: 120px; }
       .card { width: 100%; padding: 15px; }
       .buttons { flex-direction: column; gap: 10px; }
       .btn { width: 100%; justify-content: center; }
-      .toggle-btn, .top-btn { right: 12px; padding: 8px 10px; font-size: 1rem; }
+      .toggle-btn, .top-btn { right: calc(12px + env(safe-area-inset-right)); padding: 8px 10px; font-size: 1rem; }
     }
+
     /* Very small devices */
     @media (max-width: 360px) {
-      header { padding: 40px 14px; }
+      header { padding: 36px 14px; }
       .card { padding: 12px; }
+    }
+
+    /* Non-hover (beberapa Android/iOS) → kurangi efek hover biar tidak "nyangkut" */
+    @media (hover: none) and (pointer: coarse) {
+      .btn:hover { transform: none; }
+      .biodata li:hover { transform: none; }
+      .profile img:hover { transform: none; }
     }
     /* =================== END RESPONSIVE ADD-ON =================== */
   </style>
@@ -225,13 +255,13 @@
 
   <header>
     <h1>Halo, Saya Farzad!</h1>
-    <p>Mahasiswa Ilmu Komputer | Calon Full Stack Developer</p>
+    <p>Mahasiswa Ilmu Komputer | Orang Sukses Dari Masa Depan</p>
   </header>
 
   <section class="profile">
     <img src="ajad.jpeg" alt="Foto Farzad" class="profile-img" data-aos="zoom-in">
 
-    <!-- Biodata -->
+    <!-- Biodata (TETAP seperti semula) -->
     <div class="card biodata" data-aos="fade-right">
       <h2>Biodata</h2>
       <ul>
@@ -246,7 +276,7 @@
       </ul>
     </div>
 
-    <!-- Tentang Saya -->
+    <!-- Tentang Saya (TETAP) -->
     <div class="card bio" data-aos="fade-left">
       <h2>Tentang Saya</h2>
       <p>
@@ -270,7 +300,7 @@
       </p>
     </div>
 
-    <!-- Tombol dengan ikon -->
+    <!-- Tombol dengan ikon (TETAP) -->
     <div class="buttons" data-aos="zoom-in">
       <a class="btn" href="https://github.com/FarzadSahnadiPasaribu" target="_blank"><i class="fab fa-github"></i> Github</a>
       <a class="btn" href="https://www.instagram.com/farzadsahnadi" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
@@ -288,8 +318,14 @@
   <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
   <script>
-    AOS.init({ duration: 1000 });
-    // Skill bar animation
+    AOS.init({
+      duration: 1000,
+      once: true,
+      // Hormati preferensi "Reduce Motion" pengguna
+      disable: () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    });
+
+    // Skill bar animation (aman, kalau elemen ada)
     window.addEventListener("scroll", () => {
       document.querySelectorAll(".skill-fill").forEach(bar => {
         const rect = bar.getBoundingClientRect();
@@ -298,6 +334,7 @@
         }
       });
     });
+
     // Dark/Light toggle
     const toggleBtn = document.querySelector(".toggle-btn");
     const body = document.body;
@@ -306,6 +343,7 @@
       body.classList.toggle("dark");
       toggleBtn.innerHTML = body.classList.contains("light") ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
     });
+
     // Scroll top
     const topBtn = document.querySelector(".top-btn");
     window.addEventListener("scroll", () => {
